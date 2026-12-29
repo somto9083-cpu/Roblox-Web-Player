@@ -6,6 +6,19 @@
 @media(max-width:560px){main{padding:18px 12px 35px}.row{flex-direction:column}.row button{width:100%}.steps{grid-template-columns:1fr}.card{padding:13px}}
 </style></head><body><main>
 <div class="brand"><span class="mark">R</span> Roblox Web Player <span class="tag">SELF-HOSTED BETA</span></div>
+<section class="card" id="loginCard">
+  <h1 style="font-size:30px;margin:4px 0 8px">Sign in to Web Player</h1>
+  <p class="sub" style="margin-bottom:16px">Verify that you own your Roblox account. Your Roblox password is never requested.</p>
+  <label for="robloxUsername">ROBLOX USERNAME</label><div class="row"><input id="robloxUsername" autocomplete="username" placeholder="Your Roblox username"><button id="startLogin">Continue</button></div>
+  <div id="verifyArea" class="hidden" style="margin-top:16px">
+    <p class="hint">Copy this temporary code into your Roblox profile description. Open your Roblox profile, choose Edit Profile, add the code, and save. Then return here.</p>
+    <div id="verifyCode" style="font-size:24px;font-weight:800;letter-spacing:2px;padding:12px;background:#101318;border:1px solid #343a45;border-radius:10px;margin:10px 0;user-select:all"></div>
+    <button id="verifyLogin" style="width:100%">I've added the code — verify</button>
+  </div>
+  <p class="hint" id="loginMessage" aria-live="polite">This is a passwordless ownership check, not a Roblox password login.</p>
+</section>
+<div id="app" class="hidden">
+<div style="display:flex;justify-content:flex-end"><button class="secondary" id="logout" style="min-height:36px;padding:0 12px">Sign out</button></div>
 <h1>Play Roblox in your browser.</h1><p class="sub">Stream the official Roblox client from your own Windows PC to this tablet. No Roblox app needed on the tablet.</p>
 <section class="card"><label for="game">ROBLOX GAME LINK</label><div class="row"><input id="game" inputmode="url" placeholder="https://www.roblox.com/games/…" autocomplete="url"><button id="open">Prepare game</button></div><p class="hint" id="gameMsg">Paste a public Roblox experience link. The host PC will open it.</p></section>
 <section class="card"><label for="code">PC PAIRING CODE</label><div class="row"><input id="code" inputmode="numeric" maxlength="6" placeholder="6-digit code"><button id="connect">Connect</button></div><p class="hint">Run host.py on your Windows PC and enter the six-digit code it displays. Keep the code private.</p></section>
@@ -13,9 +26,9 @@
 <div class="actions"><button class="secondary" id="fullscreen">Fullscreen</button><button class="secondary" id="disconnect">Disconnect</button></div><p class="hint" id="message" aria-live="polite">Waiting for a pairing code.</p></section>
 <section class="card"><label>GETTING STARTED</label><div class="steps"><div class="step"><b>01 · Set up your PC</b><p>Install Python and run host.py from this repository.</p></div><div class="step"><b>02 · Pair this tablet</b><p>Enter the six-digit code shown by the PC host.</p></div><div class="step"><b>03 · Play</b><p>Tap or drag on the stream to send mouse input.</p></div></div><p class="hint">Both devices should be on the same Wi-Fi for the first test. The PC must stay awake and connected.</p></section>
 <p class="foot">Independent project, not affiliated with Roblox. Roblox's official client must run on the Windows host PC. This service relays connection setup only; it does not host game video. Never enter your Roblox password on this website.</p>
-</main>
+</div>\n</main>
 <script>
-const $=s=>document.querySelector(s), input=$('#game'), codeInput=$('#code'), state=$('#state'), msg=$('#message'), video=$('#screen'), placeholder=$('#placeholder');
+const $=s=>document.querySelector(s), input=$('#game'), codeInput=$('#code'), state=$('#state'), msg=$('#message'), video=$('#screen'), placeholder=$('#placeholder');\nlet pendingCode='';\nasync function checkLogin(){try{const r=await fetch('/auth/me',{credentials:'same-origin'}),d=await r.json();if(d.authenticated){$('#loginCard').classList.add('hidden');$('#app').classList.remove('hidden')}}catch{}}\n$('#startLogin').onclick=async()=>{const b=$('#startLogin');b.disabled=true;$('#loginMessage').textContent='Looking up Roblox username…';try{const r=await fetch('/auth/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:$('#robloxUsername').value.trim()})});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not start verification');pendingCode=d.code;$('#verifyCode').textContent=d.code;$('#verifyArea').classList.remove('hidden');$('#loginMessage').textContent='Code created. It expires in 10 minutes.'}catch(e){$('#loginMessage').textContent=e.message}finally{b.disabled=false}};\n$('#verifyLogin').onclick=async()=>{const b=$('#verifyLogin');b.disabled=true;$('#loginMessage').textContent='Checking your Roblox profile…';try{const r=await fetch('/auth/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:pendingCode})});const d=await r.json();if(!r.ok)throw Error(d.error||'Verification failed');$('#loginCard').classList.add('hidden');$('#app').classList.remove('hidden')}catch(e){$('#loginMessage').textContent=e.message}finally{b.disabled=false}};\n$('#logout').onclick=async()=>{await fetch('/auth/logout',{method:'POST'});location.reload()};\ncheckLogin();
 let ws=null,pc=null,channel=null,gameUrl='';
 function say(t){msg.textContent=t}
 function setState(t,ok=false){state.textContent=t;$('#dot').style.background=ok?'#5fc58b':'#d8a94d'}
