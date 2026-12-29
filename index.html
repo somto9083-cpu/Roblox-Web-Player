@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<title>Roblox Web Player</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#191c22;--muted:#9ca3af;--line:#2b3039;--accent:#e8edf5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#303844 0,transparent 48%),var(--bg);color:#f7f8fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(900px,100%);margin:auto;padding:28px 18px 50px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:19px;letter-spacing:-.4px}.mark{width:32px;height:32px;background:#f4f5f7;color:#15171b;display:grid;place-items:center;transform:rotate(-8deg);font-weight:900;font-size:21px;border-radius:8px}
+h1{font-size:clamp(29px,6vw,45px);letter-spacing:-1.8px;margin:38px 0 8px}.sub{color:var(--muted);line-height:1.5;margin:0 0 24px}
+.card{background:linear-gradient(145deg,#1c2027,#171a20);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+label{display:block;color:#cbd0d8;font-size:13px;font-weight:650;margin:0 0 9px}
+.row{display:flex;gap:9px}input{min-width:0;flex:1;background:#101318;border:1px solid #343a45;border-radius:11px;color:white;padding:14px;font:inherit;outline:none}input:focus{border-color:#aab4c3}
+button{border:0;border-radius:11px;background:#f2f4f7;color:#11151b;font:700 14px system-ui;padding:0 18px;min-height:48px;cursor:pointer}.hint{color:#929aa6;font-size:12px;line-height:1.5;margin:10px 0 0}
+.stage{aspect-ratio:16/9;min-height:190px;border:1px solid #343a45;border-radius:14px;background:linear-gradient(135deg,#202630,#101318);display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}.stage strong{display:block;font-size:19px;margin:8px 0}.stage p{max-width:430px;color:#aeb6c2;font-size:13px;line-height:1.5;margin:0}.status{display:inline-flex;align-items:center;gap:7px;color:#b8c0cb;font-size:12px}.dot{width:7px;height:7px;background:#e0b45e;border-radius:50%}.bar{height:5px;background:#303641;border-radius:8px;margin-top:15px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:#e8edf5;transition:width .3s}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:#14171c;border:1px solid var(--line);border-radius:12px;padding:13px}.step b{font-size:12px}.step p{color:#929aa6;font-size:12px;line-height:1.4;margin:6px 0 0}.foot{color:#7f8792;font-size:11px;line-height:1.5;margin-top:24px}
+@media(max-width:560px){main{padding-top:20px}.row{flex-direction:column}.row button{width:100%}.steps{grid-template-columns:1fr}.card{padding:14px}}
+</style>
+</head>
+<body><main>
+<div class="brand"><span class="mark">R</span> Roblox Web Player <span style="color:#7e8794;font-size:11px;font-weight:500">PREVIEW</span></div>
+<h1>Play Roblox in your browser.</h1>
+<p class="sub">A mobile-first browser front end for streamed Roblox gameplay. Paste a game link to prepare a session.</p>
+<section class="card">
+<label for="game">ROBLOX GAME LINK</label>
+<div class="row"><input id="game" inputmode="url" placeholder="https://www.roblox.com/games/…" autocomplete="url"><button id="open">Open game</button></div>
+<p class="hint">Paste a public Roblox experience URL. The link is checked and prepared below.</p>
+</section>
+<section class="card">
+<div class="status"><span class="dot"></span><span id="state">Streaming host not connected</span></div>
+<div class="stage" style="margin-top:12px" id="stage">
+<div><div style="font-size:34px">▣</div><strong>Your game will appear here</strong><p>Connect a compatible game-streaming host to display the Roblox client in this player. This page cannot run Roblox's proprietary client by itself.</p></div>
+</div>
+<div class="bar"><span id="progress"></span></div>
+<p class="hint" id="message" aria-live="polite">Waiting for a game link.</p>
+</section>
+<section class="card">
+<label>HOW IT WILL WORK</label>
+<div class="steps">
+<div class="step"><b>01 · Choose a game</b><p>Paste a Roblox experience link.</p></div>
+<div class="step"><b>02 · Start a session</b><p>A remote host launches the official Roblox client.</p></div>
+<div class="step"><b>03 · Play on mobile</b><p>Video streams to Opera; touch input is sent back to the host.</p></div>
+</div>
+</section>
+<p class="foot">Independent community project. Not affiliated with Roblox Corporation. Roblox gameplay requires an authorized Roblox client and a compatible streaming host. No Roblox credentials are requested or stored by this preview.</p>
+</main>
+<script>
+const input=document.querySelector('#game'),openBtn=document.querySelector('#open'),state=document.querySelector('#state'),message=document.querySelector('#message'),progress=document.querySelector('#progress');
+openBtn.addEventListener('click',()=>{
+ const raw=input.value.trim(); let u; try{u=new URL(raw)}catch{message.textContent='Enter a valid Roblox game URL first.';return}
+ if(!/(^|\\.)roblox\\.com$/i.test(u.hostname)||!/^\\/games\\/\\d+/i.test(u.pathname)){message.textContent='That does not look like a Roblox experience URL. Use a link beginning roblox.com/games/<id>.';return}
+ const id=u.pathname.match(/^\\/games\\/(\\d+)/i)?.[1]; if(!id){message.textContent='Could not find a game ID in that link.';return}
+ state.textContent='Game link ready · host required';progress.style.width='18%';message.textContent='Game ID '+id+' is ready. A streaming host is not connected yet, so gameplay cannot start from this preview.';
+});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')openBtn.click()});
+</script></body></html>
