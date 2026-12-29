@@ -1,58 +1,37 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101216">
-<title>Roblox Web Player</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><title>Roblox Web Player</title>
 <style>
-:root{color-scheme:dark;--bg:#101216;--panel:#191c22;--muted:#9ca3af;--line:#2b3039;--accent:#e8edf5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#303844 0,transparent 48%),var(--bg);color:#f7f8fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(900px,100%);margin:auto;padding:28px 18px 50px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:19px;letter-spacing:-.4px}.mark{width:32px;height:32px;background:#f4f5f7;color:#15171b;display:grid;place-items:center;transform:rotate(-8deg);font-weight:900;font-size:21px;border-radius:8px}
-h1{font-size:clamp(29px,6vw,45px);letter-spacing:-1.8px;margin:38px 0 8px}.sub{color:var(--muted);line-height:1.5;margin:0 0 24px}
-.card{background:linear-gradient(145deg,#1c2027,#171a20);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
-label{display:block;color:#cbd0d8;font-size:13px;font-weight:650;margin:0 0 9px}
-.row{display:flex;gap:9px}input{min-width:0;flex:1;background:#101318;border:1px solid #343a45;border-radius:11px;color:white;padding:14px;font:inherit;outline:none}input:focus{border-color:#aab4c3}
-button{border:0;border-radius:11px;background:#f2f4f7;color:#11151b;font:700 14px system-ui;padding:0 18px;min-height:48px;cursor:pointer}.hint{color:#929aa6;font-size:12px;line-height:1.5;margin:10px 0 0}
-.stage{aspect-ratio:16/9;min-height:190px;border:1px solid #343a45;border-radius:14px;background:linear-gradient(135deg,#202630,#101318);display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}.stage strong{display:block;font-size:19px;margin:8px 0}.stage p{max-width:430px;color:#aeb6c2;font-size:13px;line-height:1.5;margin:0}.status{display:inline-flex;align-items:center;gap:7px;color:#b8c0cb;font-size:12px}.dot{width:7px;height:7px;background:#e0b45e;border-radius:50%}.bar{height:5px;background:#303641;border-radius:8px;margin-top:15px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:#e8edf5;transition:width .3s}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:#14171c;border:1px solid var(--line);border-radius:12px;padding:13px}.step b{font-size:12px}.step p{color:#929aa6;font-size:12px;line-height:1.4;margin:6px 0 0}.foot{color:#7f8792;font-size:11px;line-height:1.5;margin-top:24px}
-@media(max-width:560px){main{padding-top:20px}.row{flex-direction:column}.row button{width:100%}.steps{grid-template-columns:1fr}.card{padding:14px}}
-</style>
-</head>
-<body><main>
-<div class="brand"><span class="mark">R</span> Roblox Web Player <span style="color:#7e8794;font-size:11px;font-weight:500">PREVIEW</span></div>
-<h1>Play Roblox in your browser.</h1>
-<p class="sub">A mobile-first browser front end for streamed Roblox gameplay. Paste a game link to prepare a session.</p>
-<section class="card">
-<label for="game">ROBLOX GAME LINK</label>
-<div class="row"><input id="game" inputmode="url" placeholder="https://www.roblox.com/games/…" autocomplete="url"><button id="open">Open game</button></div>
-<p class="hint">Paste a public Roblox experience URL. The link is checked and prepared below.</p>
-</section>
-<section class="card">
-<div class="status"><span class="dot"></span><span id="state">Streaming host not connected</span></div>
-<div class="stage" style="margin-top:12px" id="stage">
-<div><div style="font-size:34px">▣</div><strong>Your game will appear here</strong><p>Connect a compatible game-streaming host to display the Roblox client in this player. This page cannot run Roblox's proprietary client by itself.</p></div>
-</div>
-<div class="bar"><span id="progress"></span></div>
-<p class="hint" id="message" aria-live="polite">Waiting for a game link.</p>
-</section>
-<section class="card">
-<label>HOW IT WILL WORK</label>
-<div class="steps">
-<div class="step"><b>01 · Choose a game</b><p>Paste a Roblox experience link.</p></div>
-<div class="step"><b>02 · Start a session</b><p>A remote host launches the official Roblox client.</p></div>
-<div class="step"><b>03 · Play on mobile</b><p>Video streams to Opera; touch input is sent back to the host.</p></div>
-</div>
-</section>
-<p class="foot">Independent community project. Not affiliated with Roblox Corporation. Roblox gameplay requires an authorized Roblox client and a compatible streaming host. No Roblox credentials are requested or stored by this preview.</p>
+:root{color-scheme:dark;--bg:#101216;--panel:#191c22;--muted:#9ca3af;--line:#303641}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#303844 0,transparent 48%),var(--bg);color:#f7f8fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}main{width:min(940px,100%);margin:auto;padding:22px 16px 42px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px}.mark{width:31px;height:31px;background:#f4f5f7;color:#15171b;display:grid;place-items:center;transform:rotate(-8deg);font-weight:900;border-radius:8px}.tag{font-size:10px;color:#aab2bf;font-weight:500}h1{font-size:clamp(28px,6vw,42px);letter-spacing:-1.5px;margin:30px 0 7px}.sub{color:var(--muted);line-height:1.5;margin:0 0 20px}.card{background:linear-gradient(145deg,#1c2027,#171a20);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}label{display:block;color:#cbd0d8;font-size:12px;font-weight:700;margin:0 0 8px}.row{display:flex;gap:9px}input{min-width:0;flex:1;background:#101318;border:1px solid #343a45;border-radius:10px;color:white;padding:13px;font:inherit;outline:none}input:focus{border-color:#aab4c3}button{border:0;border-radius:10px;background:#f2f4f7;color:#11151b;font:700 14px system-ui;padding:0 17px;min-height:46px;cursor:pointer}button.secondary{background:#303641;color:#fff}.hint{color:#929aa6;font-size:12px;line-height:1.5;margin:9px 0 0}.status{display:flex;align-items:center;gap:8px;color:#c0c7d1;font-size:12px}.dot{width:7px;height:7px;background:#d8a94d;border-radius:50%}.stage{position:relative;aspect-ratio:16/9;min-height:190px;border:1px solid #343a45;border-radius:12px;background:#090b0e;display:grid;place-items:center;text-align:center;overflow:hidden;margin-top:12px}.stage video{width:100%;height:100%;object-fit:contain;display:none;touch-action:none}.placeholder{padding:20px}.placeholder strong{display:block;font-size:18px;margin:8px 0}.placeholder p{max-width:420px;color:#aeb6c2;font-size:13px;line-height:1.5;margin:0 auto}.bar{height:4px;background:#303641;border-radius:8px;margin-top:12px}.bar span{display:block;height:100%;width:0;background:#e8edf5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.actions button{min-height:40px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.step{background:#14171c;border:1px solid var(--line);border-radius:11px;padding:12px}.step b{font-size:12px}.step p{color:#929aa6;font-size:12px;line-height:1.4;margin:5px 0 0}.foot{color:#7f8792;font-size:11px;line-height:1.5;margin-top:22px}.hidden{display:none!important}
+@media(max-width:560px){main{padding:18px 12px 35px}.row{flex-direction:column}.row button{width:100%}.steps{grid-template-columns:1fr}.card{padding:13px}}
+</style></head><body><main>
+<div class="brand"><span class="mark">R</span> Roblox Web Player <span class="tag">SELF-HOSTED BETA</span></div>
+<h1>Play Roblox in your browser.</h1><p class="sub">Stream the official Roblox client from your own Windows PC to this tablet. No Roblox app needed on the tablet.</p>
+<section class="card"><label for="game">ROBLOX GAME LINK</label><div class="row"><input id="game" inputmode="url" placeholder="https://www.roblox.com/games/…" autocomplete="url"><button id="open">Prepare game</button></div><p class="hint" id="gameMsg">Paste a public Roblox experience link. The host PC will open it.</p></section>
+<section class="card"><label for="code">PC PAIRING CODE</label><div class="row"><input id="code" inputmode="numeric" maxlength="6" placeholder="6-digit code"><button id="connect">Connect</button></div><p class="hint">Run host.py on your Windows PC and enter the six-digit code it displays. Keep the code private.</p></section>
+<section class="card"><div class="status"><span class="dot" id="dot"></span><span id="state">Not connected</span></div><div class="stage" id="stage"><video id="screen" autoplay playsinline muted></video><div class="placeholder" id="placeholder"><div style="font-size:32px">▣</div><strong>Your game stream appears here</strong><p>Connect to your own Windows host. The host runs Roblox; this page receives its video stream.</p></div></div>
+<div class="actions"><button class="secondary" id="fullscreen">Fullscreen</button><button class="secondary" id="disconnect">Disconnect</button></div><p class="hint" id="message" aria-live="polite">Waiting for a pairing code.</p></section>
+<section class="card"><label>GETTING STARTED</label><div class="steps"><div class="step"><b>01 · Set up your PC</b><p>Install Python and run host.py from this repository.</p></div><div class="step"><b>02 · Pair this tablet</b><p>Enter the six-digit code shown by the PC host.</p></div><div class="step"><b>03 · Play</b><p>Tap or drag on the stream to send mouse input.</p></div></div><p class="hint">Both devices should be on the same Wi-Fi for the first test. The PC must stay awake and connected.</p></section>
+<p class="foot">Independent project, not affiliated with Roblox. Roblox's official client must run on the Windows host PC. This service relays connection setup only; it does not host game video. Never enter your Roblox password on this website.</p>
 </main>
 <script>
-const input=document.querySelector('#game'),openBtn=document.querySelector('#open'),state=document.querySelector('#state'),message=document.querySelector('#message'),progress=document.querySelector('#progress');
-openBtn.addEventListener('click',()=>{
- const raw=input.value.trim(); let u; try{u=new URL(raw)}catch{message.textContent='Enter a valid Roblox game URL first.';return}
- if(!/(^|\\.)roblox\\.com$/i.test(u.hostname)||!/^\\/games\\/\\d+/i.test(u.pathname)){message.textContent='That does not look like a Roblox experience URL. Use a link beginning roblox.com/games/<id>.';return}
- const id=u.pathname.match(/^\\/games\\/(\\d+)/i)?.[1]; if(!id){message.textContent='Could not find a game ID in that link.';return}
- state.textContent='Game link ready · host required';progress.style.width='18%';message.textContent='Game ID '+id+' is ready. A streaming host is not connected yet, so gameplay cannot start from this preview.';
-});
-input.addEventListener('keydown',e=>{if(e.key==='Enter')openBtn.click()});
+const $=s=>document.querySelector(s), input=$('#game'), codeInput=$('#code'), state=$('#state'), msg=$('#message'), video=$('#screen'), placeholder=$('#placeholder');
+let ws=null,pc=null,channel=null,gameUrl='';
+function say(t){msg.textContent=t}
+function setState(t,ok=false){state.textContent=t;$('#dot').style.background=ok?'#5fc58b':'#d8a94d'}
+$('#open').onclick=()=>{try{const u=new URL(input.value.trim());if(!/(^|\\.)roblox\\.com$/i.test(u.hostname)||!/^\\/games\\/\\d+/i.test(u.pathname))throw 0;gameUrl=u.href;$('#gameMsg').textContent='Game link ready. Start host.py on your PC and paste this same link when prompted.';say('Game link validated. Pair with your PC to begin.')}catch{$('#gameMsg').textContent='Enter a valid https://www.roblox.com/games/<id> link.'}};
+input.onkeydown=e=>{if(e.key==='Enter')$('#open').click()};
+function sendInput(type,e){if(!channel||channel.readyState!=='open')return;const r=video.getBoundingClientRect();channel.send(JSON.stringify({type,x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}))}
+video.addEventListener('pointerdown',e=>{video.setPointerCapture(e.pointerId);sendInput('down',e)});video.addEventListener('pointermove',e=>{if(e.buttons)sendInput('move',e)});video.addEventListener('pointerup',e=>sendInput('up',e));video.addEventListener('pointercancel',e=>sendInput('up',e));
+async function connect(){const code=codeInput.value.trim();if(!/^\\d{6}$/.test(code)){say('Enter the six-digit code displayed on your PC.');return}$('#connect').disabled=true;try{
+ws=new WebSocket('wss://roblox-web-player-signal.onrender.com/signal');
+ws.onopen=()=>ws.send(JSON.stringify({type:'join',role:'viewer',code}));
+ws.onmessage=async ev=>{const m=JSON.parse(ev.data);if(m.type==='joined'){setState('Waiting for PC host…');say('Pairing code accepted. Waiting for the host to offer a stream.')}
+else if(m.type==='peer-ready'){say('PC host found. Negotiating video connection…')}
+else if(m.type==='offer'){try{pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pc.ontrack=e=>{video.srcObject=e.streams[0];video.style.display='block';placeholder.classList.add('hidden');video.play().catch(()=>{});setState('Connected · live stream',true);say('Connected. Tap or drag on the video to send mouse input.')};pc.ondatachannel=e=>{channel=e.channel};pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'||pc.connectionState==='disconnected')setState('Stream connection interrupted')};await pc.setRemoteDescription({type:'offer',sdp:m.sdp});const answer=await pc.createAnswer();await pc.setLocalDescription(answer);ws.send(JSON.stringify({type:'answer',sdp:pc.localDescription.sdp,descriptionType:pc.localDescription.type}));}catch(err){say('WebRTC error: '+err.message)}}
+else if(m.type==='error'){say(m.message);setState('Connection error')}
+else if(m.type==='peer-left'){setState('PC host disconnected');say('The host closed its connection.')}
+};ws.onclose=()=>{if(state.textContent!=='Connected · live stream')setState('Disconnected')};ws.onerror=()=>say('Could not reach the signaling service. Wait a moment and retry.');
+}catch(err){say(err.message)}finally{setTimeout(()=>$('#connect').disabled=false,1800)}}
+$('#connect').onclick=connect;$('#fullscreen').onclick=()=>{const el=$('#stage');if(el.requestFullscreen)el.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()};$('#disconnect').onclick=()=>{if(ws)ws.close();if(pc)pc.close();video.srcObject=null;video.style.display='none';placeholder.classList.remove('hidden');setState('Not connected');say('Disconnected.')};
 </script></body></html>
