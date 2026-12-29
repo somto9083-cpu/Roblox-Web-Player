@@ -1,0 +1,1 @@
+{"name":"roblox-web-player","version":"1.0.0","private":true,"description":"Browser player and WebRTC signaling for a self-hosted Roblox stream","main":"server.js","scripts":{"start":"node server.js"},"dependencies":{"ws":"^8.18.0"}}
