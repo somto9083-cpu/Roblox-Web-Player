@@ -37,21 +37,19 @@ async def main():
     pc=RTCPeerConnection()
     pc.addTrack(DesktopTrack())
     pc.createDataChannel("input")
-    @pc.on("datachannel")
-    def on_datachannel(channel):
-        @channel.on("message")
-        def on_message(raw):
-            try:
-                d=json.loads(raw)
-                typ=d.get("type")
-                x=max(0,min(1,float(d.get("x",0))))*pyautogui.size().width
-                y=max(0,min(1,float(d.get("y",0))))*pyautogui.size().height
-                if typ=="move": pyautogui.moveTo(x,y,_pause=False)
-                elif typ=="down": pyautogui.moveTo(x,y,_pause=False);pyautogui.mouseDown(button="left")
-                elif typ=="up": pyautogui.mouseUp(button="left")
-                elif typ=="key" and d.get("key") in ["w","a","s","d","space","shift","e","q","f","escape","enter","r"]:
-                    pyautogui.keyDown(d["key"]) if d.get("down") else pyautogui.keyUp(d["key"])
-            except Exception as e: print("Input issue:",e)
+    @input_channel.on("message")
+    def on_message(raw):
+        try:
+            d=json.loads(raw)
+            typ=d.get("type")
+            x=max(0,min(1,float(d.get("x",0))))*pyautogui.size().width
+            y=max(0,min(1,float(d.get("y",0))))*pyautogui.size().height
+            if typ=="move": pyautogui.moveTo(x,y,_pause=False)
+            elif typ=="down": pyautogui.moveTo(x,y,_pause=False);pyautogui.mouseDown(button="left")
+            elif typ=="up": pyautogui.mouseUp(button="left")
+            elif typ=="key" and d.get("key") in ["w","a","s","d","space","shift","e","q","f","escape","enter","r"]:
+                pyautogui.keyDown(d["key"]) if d.get("down") else pyautogui.keyUp(d["key"])
+        except Exception as e: print("Input issue:",e)
     @pc.on("connectionstatechange")
     async def state_change():
         print("WebRTC:",pc.connectionState)
