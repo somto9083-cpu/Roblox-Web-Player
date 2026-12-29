@@ -3,7 +3,7 @@ import mss, numpy as np, pyautogui, websockets
 from aiortc import RTCPeerConnection, RTCSessionDescription, VideoStreamTrack
 from av import VideoFrame
 
-SIGNAL_URL = "wss://roblox-web-player.onrender.com/signal"
+SIGNAL_URL = "wss://roblox-web-player-signal.onrender.com/signal"
 pyautogui.FAILSAFE = False
 
 class DesktopTrack(VideoStreamTrack):
@@ -36,6 +36,7 @@ async def main():
         await asyncio.sleep(12)
     pc=RTCPeerConnection()
     pc.addTrack(DesktopTrack())
+    pc.createDataChannel("input")
     @pc.on("datachannel")
     def on_datachannel(channel):
         @channel.on("message")
@@ -61,6 +62,8 @@ async def main():
             msg=json.loads(raw)
             if msg.get("type")=="peer-ready":
                 offer=await pc.createOffer();await pc.setLocalDescription(offer)
+                while pc.iceGatheringState != "complete":
+                    await asyncio.sleep(0.1)
                 await ws.send(json.dumps({"type":"offer","sdp":pc.localDescription.sdp,"descriptionType":pc.localDescription.type}))
             elif msg.get("type")=="answer":
                 await pc.setRemoteDescription(RTCSessionDescription(sdp=msg["sdp"],type=msg.get("descriptionType","answer")))
